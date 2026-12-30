@@ -334,10 +334,17 @@
               <div class="about__portrait-inner">
                 <img
                   src="./artworks/portrait.jpg"
+                  srcset="
+                    ./artworks/portrait-640.jpg 640w,
+                    ./artworks/portrait-960.jpg 960w,
+                    ./artworks/portrait.jpg    1400w
+                  "
+                  sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 960px) 480px, 560px"
                   alt="Mara Voss în atelier, cu o pensulă în mână, privind spre pânză — fotografie de profil."
                   width="1400"
                   height="2100"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span class="about__tag">În atelier · București, 2026</span>
               </div>

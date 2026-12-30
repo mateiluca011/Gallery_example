@@ -618,7 +618,7 @@ if (menuToggle && mobileMenu) {
     });
   });
 
-  const desktopQuery = window.matchMedia("(min-width: 1081px)");
+  const desktopQuery = window.matchMedia("(min-width: 901px)");
   const onDesktopChange = (event) => {
     if (event.matches && document.body.classList.contains("menu-open")) setMenu(false);
   };

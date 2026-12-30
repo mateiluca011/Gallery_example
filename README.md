@@ -52,10 +52,22 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 - Accesibilitate: contrast verificat, focus vizibil, `aria-*` pe controale, capcană de focus în modal, închidere cu Esc, suport `prefers-reduced-motion`, meniu mobil navigabil.
 - Fără dependențe externe la runtime (fără CDN-uri, fără Google Fonts, fără analytics).
 
+### Adaptare automată pe dispozitive (responsive)
+
+Site-ul folosește un singur cod sursă, iar aspectul se schimbă automat în funcție de lățimea și orientarea ecranului, fără redirecturi și fără versiuni separate:
+
+- **Telefoane (până la ~640 px):** hero pe o coloană, galerie cu o lucrare pe rând, modal pe tot ecranul, formular pe o coloană, meniu mobil.
+- **Tablete mici (641–900 px):** galerie cu 2 coloane decalate, hero pe o coloană, meniu mobil. În orientare landscape, modalul de lucrare trece automat pe 2 coloane (lucrarea în stânga, detaliile derulabile în dreapta).
+- **Tablete mari, laptopuri și desktop (901 px+):** navigație completă, galerie editorială asimetrică, modal cu lucrarea și detaliile alăturate; hero în 2 coloane de la 961 px.
+- **Fluid:** titlurile, spațiile și containerul folosesc `clamp()` și unități relative, deci scala se ajustează continuu între breakpoint-uri.
+- **Imagini adaptate rezoluției:** portretul are trei variante (`portrait-640.jpg`, `portrait-960.jpg`, `portrait.jpg`), alese automat de browser prin `srcset` + `sizes` în funcție de dimensiunea afișată și densitatea pixelilor ecranului. Lucrările sunt SVG, deci rămân clare la orice rezoluție.
+- **Compatibilitate:** se păstrează `100vh` ca fallback înainte de `100svh` pentru browserele mai vechi.
+
 ### Teste efectuate pe model
 
 - Build de producție verificat (`npm run build`).
-- Testat în Chrome headless la 1440×900, 1920×1080, 1024×768, 820×1180, 768×1024, 390×844 și 360×800 — fără overflow orizontal, fără erori în consolă.
+- Testat în Chrome headless pe 23 de formate de ecran între 320×568 și 2560×1440 — telefoane (320, 360, 375, 390, 412, 430, 599, 640 px), telefoane în landscape (667×375, 844×390, 915×412), tablete (600×960, 768×1024, 820×1180, 834×1194, 1024×1366, 1024×768, 1194×834, 1024×600), laptopuri și desktop (1366×768, 1536×864, 1920×1080, 2560×1440) — fără overflow orizontal, fără erori în consolă.
+- Verificată selecția automată a rezoluției portretului prin `srcset`: telefon DPR 2 → `portrait-960.jpg`, telefon DPR 3 / desktop DPR 2 → `portrait.jpg`, desktop DPR 1 → `portrait-640.jpg`.
 - Fluxuri testate: filtre galerie, modal + „Pe perete” + navigare cu tastatura, precompletare formular din modal, validare, trimitere demo, reset, meniu mobil.
 - Lighthouse (build de producție): **Accesibilitate 100, Best Practices 100, SEO 100, Performanță ~87** (punctajul de performanță poate varia; pagina are ~170 KB la prima încărcare).
 
@@ -67,7 +79,7 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 site-artist/
 ├─ index.html                  # scheletul paginii și textele editoriale
 ├─ public/
-│  ├─ artworks/                # lucrările (SVG) + portrait.jpg
+│  ├─ artworks/                # lucrările (SVG) + portret 640/960/1400 px
 │  ├─ favicon.svg
 │  ├─ og-image.png             # imaginea de partajare 1200×630
 │  └─ robots.txt
@@ -135,7 +147,7 @@ Toate datele lucrărilor sunt centralizate în `src/data.js`:
 - `frame: "paper"` → mat alb + ramă neagră;
 - `frame: "object"` + `room: false` → fără previzualizare pe perete.
 
-Portretul din secțiunea Despre este `public/artworks/portrait.jpg` — o fotografie stock temporară de pe Pexels ([Portrait of Woman with Paintbrush](https://www.pexels.com/photo/portrait-of-woman-with-paintbrush-20707008/)), folosită ca placeholder. Înlocuiește fișierul cu o fotografie reală a artistului (proporție 4:5, ideal 1400 px lățime; decupajul este reglat din `object-position` în `src/styles.css`).
+Portretul din secțiunea Despre este `public/artworks/portrait.jpg` — o fotografie stock temporară de pe Pexels ([Portrait of Woman with Paintbrush](https://www.pexels.com/photo/portrait-of-woman-with-paintbrush-20707008/)), folosită ca placeholder, împreună cu variantele sale `portrait-640.jpg` și `portrait-960.jpg` (folosite automat prin `srcset`). Înlocuiește-le cu o fotografie reală a artistului (proporție 4:5, ideal 1400 px lățime; decupajul este reglat din `object-position` în `src/styles.css`) — păstrează cele trei lățimi sau elimină `srcset`/`sizes` din `index.html`.
 
 ### 4. Formularul de contact
 
