@@ -2,7 +2,7 @@
 
 Model de site pentru un tânăr artist vizual emergent: o galerie personală în format digital, simplă și editorială, cu accent pe lucrări, povestea artistei și achiziție.
 
-> **Important:** „Mara Voss”, biografia, lucrările, expozițiile, prețurile, adresa de email și conturile de social media sunt **conținut fictiv de demonstrație**. Operele și portretul sunt ilustrații vectoriale create special pentru acest model (fișiere SVG în `public/artworks/`), nu lucrări ale unei persoane reale.
+> **Important:** „Mara Voss”, biografia, lucrările, expozițiile, prețurile, adresa de email și conturile de social media sunt **conținut fictiv de demonstrație**. Operele din galerie sunt ilustrații vectoriale create special pentru acest model, iar portretul din secțiunea Despre este o fotografie stock temporară (Pexels). Toate pot fi înlocuite cu lucrările și fotografiile reale ale artistului.
 
 ---
 
@@ -37,7 +37,7 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 - **Bandă animată** cu disciplinele și cuvintele-cheie ale practicii.
 - **Galerie** cu 6 lucrări originale, layout editorial asimetric, filtre pe categorii (Pictură, Pe hârtie, Obiect), statusuri (Disponibilă / Rezervată / Colecție privată) și prețuri.
 - **Modal de lucrare** cu vizualizare mărită, descriere, specificații, dotări, navigare anterioară/următoare, tastatură (← → Esc) și modul **„Pe perete”** — o previzualizare a lucrării înrămate, la scară, pe un perete.
-- **Despre artist** cu portret ilustrat, biografie, fișă de identitate artistică și procesul de lucru în 3 pași.
+- **Despre artist** cu fotografie de atelier, biografie, fișă de identitate artistică și procesul de lucru în 3 pași.
 - **Statement** pe fond vermilion, cu fragment din caietul de atelier.
 - **Expoziții & traseu** cu expoziții personale, de grup, rezidențe și următoarea oprire.
 - **Contact & achiziție**: pași pentru cumpărare, date de contact, formular cu validare, precompletare automată din modal („Solicită detalii”) și stare de succes.
@@ -48,7 +48,7 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 - Fără framework: HTML semantic + CSS modern + JavaScript vanilla, bundle-uit cu Vite.
 - Fonturi self-hosted (fără cereri externe): **Instrument Serif**, **Manrope**, **DM Mono** — licență SIL Open Font License.
 - Paletă restrânsă: os, cerneală, un singur accent vermilion; granulație fină de hârtie peste tot site-ul.
-- Interacțiuni: loader cu perdea, cursor personalizat (doar pe desktop, cu pointer fin), tilt 3D subtil pe lucrarea din hero, reveal la scroll, scroll-spy în navigație, bară de progres.
+- Interacțiuni: loader cu perdea, tilt 3D subtil pe lucrarea din hero, reveal la scroll, scroll-spy în navigație, bară de progres. Cursorul este cel nativ al browserului, pe toată pagina și pe butoane.
 - Accesibilitate: contrast verificat, focus vizibil, `aria-*` pe controale, capcană de focus în modal, închidere cu Esc, suport `prefers-reduced-motion`, meniu mobil navigabil.
 - Fără dependențe externe la runtime (fără CDN-uri, fără Google Fonts, fără analytics).
 
@@ -67,14 +67,14 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 site-artist/
 ├─ index.html                  # scheletul paginii și textele editoriale
 ├─ public/
-│  ├─ artworks/                # lucrările + portretul (SVG)
+│  ├─ artworks/                # lucrările (SVG) + portrait.jpg
 │  ├─ favicon.svg
 │  ├─ og-image.png             # imaginea de partajare 1200×630
 │  └─ robots.txt
 ├─ src/
 │  ├─ assets/fonts/            # fonturi woff2
 │  ├─ data.js                  # lucrările, categoriile, descrierile, statusurile, prețurile
-│  ├─ main.js                  # logica: galerie, filtre, modal, formular, meniu, cursor, scroll
+│  ├─ main.js                  # logica: galerie, filtre, modal, formular, meniu, scroll
 │  └─ styles.css               # tot designul, responsive și reduced-motion
 ├─ package.json
 └─ vite.config.js
@@ -135,7 +135,7 @@ Toate datele lucrărilor sunt centralizate în `src/data.js`:
 - `frame: "paper"` → mat alb + ramă neagră;
 - `frame: "object"` + `room: false` → fără previzualizare pe perete.
 
-Portretul din secțiunea Despre este `public/artworks/portrait.svg`; îl poți înlocui cu o fotografie reală de atelier sau de portret (portret 4:5).
+Portretul din secțiunea Despre este `public/artworks/portrait.jpg` — o fotografie stock temporară de pe Pexels ([Portrait of Woman with Paintbrush](https://www.pexels.com/photo/portrait-of-woman-with-paintbrush-20707008/)), folosită ca placeholder. Înlocuiește fișierul cu o fotografie reală a artistului (proporție 4:5, ideal 1400 px lățime; decupajul este reglat din `object-position` în `src/styles.css`).
 
 ### 4. Formularul de contact
 
@@ -169,6 +169,6 @@ După conectare, elimină nota „Formular demonstrativ · nu se trimit date” 
 
 ## Note
 
-- Toate ilustrațiile din `public/artworks/` sunt SVG-uri cu filtre și texturi generate pentru acest model; pot fi păstrate ca direcție vizuală sau înlocuite cu operele reale.
+- Lucrările din `public/artworks/` (cu excepția lui `portrait.jpg`) sunt SVG-uri cu filtre și texturi generate pentru acest model; pot fi păstrate ca direcție vizuală sau înlocuite cu operele reale. Fotografia `portrait.jpg` provine de pe Pexels și este un placeholder temporar.
 - Fonturile sunt incluse local în `src/assets/fonts/` și se pot folosi liber conform licenței SIL OFL.
 - Contextul de lucru: `AGENTS.md` din rădăcina proiectului menționează convențiile TripLens (porturile 5000/5173). Acest site este independent și folosește intenționat porturile 5174 / 4174.

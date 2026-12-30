@@ -87,8 +87,6 @@ function renderWorks() {
             class="work-card__btn"
             type="button"
             data-open-work="${work.id}"
-            data-cursor="view"
-            data-cursor-label="Deschide"
             aria-label="Deschide lucrarea „${work.title}”, ${work.year}"
           >
             <span class="work-card__img-wrap">
@@ -220,14 +218,6 @@ let lastFocused = null;
 
 if (modalTotal) modalTotal.textContent = String(works.length).padStart(2, "0");
 
-function resetCursorHover() {
-  const cursorEl = $("#cursor");
-  if (!cursorEl) return;
-  cursorEl.classList.remove("is-view", "is-link");
-  const label = $(".cursor__label", cursorEl);
-  if (label) label.textContent = "";
-}
-
 function setModalMode(mode) {
   if (!modalStage) return;
   const work = works[currentWorkIndex];
@@ -328,7 +318,6 @@ function openWork(id) {
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
-  resetCursorHover();
 
   window.setTimeout(() => {
     if (modalClose) modalClose.focus({ preventScroll: true });
@@ -340,7 +329,6 @@ function closeModal({ restoreFocus = true } = {}) {
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
-  resetCursorHover();
 
   if (restoreFocus && lastFocused && document.contains(lastFocused)) {
     lastFocused.focus({ preventScroll: true });
@@ -441,7 +429,6 @@ function prefillContact({ subject, message, focus = "name" }) {
 
   if (fields.subject && subject) fields.subject.value = subject;
   if (fields.message && message) fields.message.value = message;
-  resetCursorHover();
 
   if (fields.name) {
     const nameField = fields.name.closest(".field");
@@ -737,95 +724,7 @@ if (heroVisual && heroArt && finePointer && !reduceMotion) {
 }
 
 /* ==========================================================================
-   9. Cursor personalizat
-   ========================================================================== */
-const cursor = $("#cursor");
-
-if (cursor && finePointer && !reduceMotion) {
-  const cursorDot = $(".cursor__dot", cursor);
-  const cursorRing = $(".cursor__ring", cursor);
-  const cursorLabel = $(".cursor__label", cursor);
-  root.classList.add("has-cursor");
-
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-  let hasMoved = false;
-  let rafId = null;
-
-  const renderCursor = () => {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-    cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
-    if (Math.abs(mouseX - ringX) > 0.15 || Math.abs(mouseY - ringY) > 0.15) {
-      rafId = requestAnimationFrame(renderCursor);
-    } else {
-      rafId = null;
-    }
-  };
-
-  const kickCursor = () => {
-    if (!rafId) rafId = requestAnimationFrame(renderCursor);
-  };
-
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.pointerType !== "mouse") return;
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      if (!hasMoved) {
-        hasMoved = true;
-        ringX = mouseX;
-        ringY = mouseY;
-        cursor.classList.add("is-visible");
-      }
-      kickCursor();
-    },
-    { passive: true },
-  );
-
-  const resetCursorTarget = () => {
-    cursor.classList.remove("is-view", "is-link", "is-hidden");
-    if (cursorLabel) cursorLabel.textContent = "";
-  };
-
-  const updateCursorTarget = (target) => {
-    if (!(target instanceof Element)) {
-      resetCursorTarget();
-      return;
-    }
-    const viewTarget = target.closest("[data-cursor='view']");
-    const linkTarget = target.closest("a, button, [role='button']");
-    const formControl = target.closest("input, textarea, select, label");
-
-    cursor.classList.toggle("is-hidden", Boolean(formControl));
-    cursor.classList.toggle("is-view", Boolean(viewTarget));
-    cursor.classList.toggle("is-link", Boolean(linkTarget) && !viewTarget);
-    if (cursorLabel) {
-      cursorLabel.textContent = viewTarget ? viewTarget.getAttribute("data-cursor-label") || "Vezi" : "";
-    }
-  };
-
-  document.addEventListener(
-    "pointerover",
-    (event) => {
-      if (event.pointerType === "mouse") updateCursorTarget(event.target);
-    },
-    { passive: true },
-  );
-
-  document.addEventListener("pointerleave", () => {
-    cursor.classList.remove("is-visible");
-  });
-
-  window.addEventListener("blur", () => cursor.classList.remove("is-visible"));
-}
-
-/* ==========================================================================
-   10. Tastatură globală: modal + meniu
+   9. Tastatură globală: modal + meniu
    ========================================================================== */
 document.addEventListener("keydown", (event) => {
   if (modal && modal.classList.contains("is-open")) {
@@ -870,7 +769,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ==========================================================================
-   11. Ora locală & anul din footer
+   10. Ora locală & anul din footer
    ========================================================================== */
 const localTimeEl = $("#localTime");
 const yearEl = $("#year");
