@@ -46,7 +46,7 @@ Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare 
 ### Detalii de design & tehnică
 
 - Fără framework: HTML semantic + CSS modern + JavaScript vanilla, bundle-uit cu Vite.
-- Fonturi self-hosted (fără cereri externe): **Instrument Serif**, **Manrope**, **DM Mono** — licență SIL Open Font License.
+- Fonturi self-hosted (fără cereri externe): **Instrument Serif**, **Manrope**, **DM Mono** — licență SIL Open Font License. Sunt incluse atât subsetul `latin`, cât și `latin-ext`, astfel încât ă, â, î, ș și ț să fie desenate de același font, fără caractere de rezervă.
 - Paletă restrânsă: os, cerneală, un singur accent vermilion; granulație fină de hârtie peste tot site-ul.
 - Interacțiuni: loader cu perdea, tilt 3D subtil pe lucrarea din hero, reveal la scroll, scroll-spy în navigație, bară de progres. Cursorul este cel nativ al browserului, pe toată pagina și pe butoane.
 - Accesibilitate: contrast verificat, focus vizibil, `aria-*` pe controale, capcană de focus în modal, închidere cu Esc, suport `prefers-reduced-motion`, meniu mobil navigabil.
