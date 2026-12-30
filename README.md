@@ -21,6 +21,14 @@ Porturile `5174` / `4174` au fost alese intenționat ca să nu intre în conflic
 
 Build-ul este un site static: folderul `dist/` poate fi urcat direct pe Netlify, Vercel, Cloudflare Pages, GitHub Pages sau orice hosting clasic. `vite.config.js` folosește `base: "./"`, deci merge și într-un subdirector.
 
+### Publicare automată pe GitHub Pages
+
+Repository-ul publică automat folderul `dist/` prin GitHub Actions, la fiecare push pe `main` (workflow: `.github/workflows/deploy.yml`).
+
+- **Site live:** https://mateiluca011.github.io/Gallery_example/
+- `node_modules/` și `dist/` rămân ignorate în `.gitignore`; GitHub le reconstruiește în cloud cu `npm ci` + `npm run build`.
+- Nu urca niciodată `node_modules/` în repository.
+
 ---
 
 ## Ce conține modelul
