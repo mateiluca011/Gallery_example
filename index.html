@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mara Voss — Galerie personală | Artist vizual</title>
+    <meta
+      name="description"
+      content="Galerie personală a artistei vizuale Mara Voss: pictură, lucrări pe hârtie și obiecte originale. Descoperă lucrările, traseul expozițional și comandă o lucrare."
+    />
+    <meta name="theme-color" content="#F3EFE7" />
+    <meta name="author" content="Mara Voss" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:title" content="Mara Voss — Galerie personală" />
+    <meta
+      property="og:description"
+      content="Pictură, hârtie și obiecte care păstrează liniștea de după zgomot. Intră în galeria personală a Marei Voss."
+    />
+    <meta property="og:image" content="./og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mara Voss — galerie personală. Tablou abstract în ocru și teracotă, alături de numele artistei." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mara Voss — Galerie personală" />
+    <meta name="twitter:description" content="Pictură, hârtie și obiecte care păstrează liniștea de după zgomot." />
+    <meta name="twitter:image" content="./og-image.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          if (sessionStorage.getItem("mv-visited")) {
+            root.classList.add("skip-loader");
+          } else {
+            root.classList.add("is-loading");
+          }
+        } catch (e) {
+          root.classList.add("is-loading");
+        }
+      })();
+    </script>
+    <noscript>
+      <style>
+        .loader { display: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Sari la conținut</a>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <span class="loader__label">Galerie personală · 2026</span>
+        <span class="loader__name">Mara <em>Voss</em></span>
+        <span class="loader__track"><span class="loader__fill"></span></span>
+        <span class="loader__hint">Se deschide galeria</span>
+      </div>
+    </div>
+
+    <!-- Progres scroll -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <!-- Cursor personalizat -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__ring"><span class="cursor__label"></span></span>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header__inner">
+        <a class="brand" href="#top">
+          <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Mara Voss</span>
+            <span class="brand__sub">Artist vizual</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Navigare principală">
+          <a class="nav__link" href="#galerie" data-nav="galerie"><span class="nav__num">01</span>Galerie</a>
+          <a class="nav__link" href="#despre" data-nav="despre"><span class="nav__num">02</span>Despre</a>
+          <a class="nav__link" href="#expozitii" data-nav="expozitii"><span class="nav__num">03</span>Expoziții</a>
+          <a class="nav__link" href="#contact" data-nav="contact"><span class="nav__num">04</span>Contact</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--small btn--ink header__cta" href="#contact">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Scrie-mi</span>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+          </a>
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="menu-toggle__label" id="menuToggleLabel">Meniu</span>
+            <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Meniu mobil -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu__inner">
+        <p class="eyebrow mobile-menu__eyebrow">Galerie personală · Mara Voss</p>
+        <nav class="mobile-menu__nav" aria-label="Navigare mobilă">
+          <a href="#galerie"><span>01</span>Galerie</a>
+          <a href="#despre"><span>02</span>Despre</a>
+          <a href="#expozitii"><span>03</span>Expoziții</a>
+          <a href="#contact"><span>04</span>Contact</a>
+        </nav>
+        <div class="mobile-menu__foot">
+          <div>
+            <span class="mobile-menu__k">Email</span>
+            <a href="mailto:hello@maravoss.ro">hello@maravoss.ro</a>
+          </div>
+          <div>
+            <span class="mobile-menu__k">Instagram</span>
+            <a href="https://www.instagram.com/maravoss.art/" target="_blank" rel="noopener">@maravoss.art</a>
+          </div>
+          <div>
+            <span class="mobile-menu__k">Atelier</span>
+            <span>București, zona Uranus · pe programare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow reveal-hero" style="--d: 0.05s">
+              <span class="dot dot--pulse" aria-hidden="true"></span>
+              Artist vizual emergent
+              <span class="eyebrow__sep" aria-hidden="true">/</span>
+              Pictură &amp; obiect
+              <span class="eyebrow__sep" aria-hidden="true">/</span>
+              n. 2002
+            </p>
+
+            <h1 class="hero__title" id="heroTitle" aria-label="Mara Voss">
+              <span class="hero__line"><span class="hero__line-inner" style="--d: 0.12s">Mara</span></span>
+              <span class="hero__line hero__line--indent">
+                <span class="hero__line-inner" style="--d: 0.22s">
+                  <em>Voss</em><svg class="hero__asterisk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" /></svg>
+                </span>
+              </span>
+            </h1>
+
+            <div class="hero__intro">
+              <p class="hero__lead reveal-hero" style="--d: 0.34s">
+                Pictez liniștea de după zgomot. Locuri mici, obiecte uitate și lumina care rămâne pe perete.
+              </p>
+              <div class="hero__actions reveal-hero" style="--d: 0.44s">
+                <a class="btn btn--ink btn--lg btn--down" href="#galerie">
+                  <span>Intră în galerie</span>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" /></svg>
+                </a>
+                <a class="link-underline" href="#despre">
+                  Despre artist
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+                </a>
+              </div>
+            </div>
+
+            <dl class="hero__meta reveal-hero" style="--d: 0.54s">
+              <div>
+                <dt class="meta-k">Lucrează în</dt>
+                <dd class="meta-v">București</dd>
+              </div>
+              <div>
+                <dt class="meta-k">Practică</dt>
+                <dd class="meta-v">Pictură · hârtie · ceramică</dd>
+              </div>
+              <div>
+                <dt class="meta-k">Atelier</dt>
+                <dd class="meta-v">Pe bază de programare</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__visual" id="heroVisual">
+            <span class="hero__watermark" aria-hidden="true">01</span>
+            <div class="hero__art-wrap reveal-hero" style="--d: 0.3s">
+              <span class="hero__block" aria-hidden="true"></span>
+              <figure class="hero__art" id="heroArt">
+                <button
+                  class="hero__art-btn"
+                  type="button"
+                  data-open-work="prag"
+                  data-cursor="view"
+                  data-cursor-label="Deschide"
+                  aria-label="Deschide lucrarea Prag, 2026"
+                >
+                  <img
+                    src="./artworks/prag.svg"
+                    alt="Prag — lucrare abstractă în ocru, teracotă și crem, cu un portal întunecat prin care strălucește o lumină portocalie."
+                    width="1000"
+                    height="1250"
+                    fetchpriority="high"
+                  />
+                </button>
+                <figcaption class="hero__ticket">
+                  <span class="ticket__num">01</span>
+                  <span class="ticket__body">
+                    <strong>Prag</strong>
+                    <span>2026 · Acrilic &amp; pastel pe pânză</span>
+                    <span>120 × 150 cm</span>
+                  </span>
+                  <svg class="ticket__arrow icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg>
+                </figcaption>
+              </figure>
+
+              <div class="hero__badge" aria-hidden="true">
+                <svg class="hero__badge-ring" viewBox="0 0 120 120">
+                  <defs>
+                    <path id="badgeCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+                  </defs>
+                  <text>
+                    <textPath href="#badgeCircle" startOffset="0">LUCRĂRI ORIGINALE · GALERIE PERSONALĂ · 2026 · </textPath>
+                  </text>
+                </svg>
+                <span class="hero__badge-center">
+                  <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+                </span>
+              </div>
+            </div>
+            <p class="hero__vertical" aria-hidden="true">Galeria Mara Voss — Camera 01</p>
+          </div>
+        </div>
+
+        <div class="container hero__bottom">
+          <a class="scroll-cue" href="#galerie">
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+            <span>Derulează pentru a intra în galerie</span>
+          </a>
+          <span class="hero__edition">Ediția 01 / 2026</span>
+        </div>
+      </section>
+
+      <!-- Bandă animată -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <div class="ticker__group">
+            <span>Pictură</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Lucrări pe hârtie</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Obiect</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Galerie personală</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Lucrări originale</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Cluj-Napoca · București</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+          </div>
+          <div class="ticker__group">
+            <span>Pictură</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Lucrări pe hârtie</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Obiect</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Galerie personală</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Lucrări originale</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+            <span>Cluj-Napoca · București</span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galerie -->
+      <section class="section gallery" id="galerie" aria-labelledby="galleryTitle">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__meta reveal">
+              <span class="section-num">01</span>
+              <span class="section-label">Galerie</span>
+            </div>
+            <div class="section-head__main">
+              <h2 class="section-title reveal" id="galleryTitle">Lucrări care <em>așteaptă</em><br />un perete.</h2>
+              <p class="section-desc reveal" style="--reveal-delay: 0.1s">
+                O selecție de lucrări recente, lucrate lent în atelierul din București. Fiecare piesă este originală, semnată
+                și însoțită de certificat de autenticitate.
+              </p>
+            </div>
+          </header>
+
+          <div class="gallery__toolbar reveal">
+            <div class="filters" id="filters" role="group" aria-label="Filtrează lucrările"></div>
+            <p class="gallery__note">
+              <span class="dot" aria-hidden="true"></span>
+              Vizionare în atelier, pe bază de programare
+            </p>
+          </div>
+
+          <div class="works-grid" id="worksGrid"></div>
+          <noscript>
+            <p class="noscript-note">
+              Galeria interactivă are nevoie de JavaScript. Poți scrie la
+              <a href="mailto:hello@maravoss.ro">hello@maravoss.ro</a> pentru catalogul complet de lucrări.
+            </p>
+          </noscript>
+          <p class="sr-only" id="worksStatus" aria-live="polite"></p>
+
+          <div class="gallery__cta reveal">
+            <div>
+              <p class="eyebrow">Nu știi ce s-ar potrivi?</p>
+              <p class="gallery__cta-title">Îți trimit o simulare cu lucrarea pe peretele tău.</p>
+            </div>
+            <button
+              class="link-arrow"
+              type="button"
+              data-prefill-subject="consultanta"
+              data-prefill-message="Bună, Mara! Aș vrea o simulare cu una dintre lucrările tale pe peretele meu. Îți pot trimite o fotografie a spațiului și dimensiunile peretelui."
+            >
+              Cere o simulare
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Despre -->
+      <section class="section about" id="despre" aria-labelledby="aboutTitle">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__meta reveal">
+              <span class="section-num">02</span>
+              <span class="section-label">Despre artist</span>
+            </div>
+            <div class="section-head__main">
+              <h2 class="section-title reveal" id="aboutTitle">Un atelier mic,<br /><em>multă liniște.</em></h2>
+            </div>
+          </header>
+
+          <div class="about__grid">
+            <figure class="about__portrait reveal">
+              <div class="about__portrait-inner">
+                <img
+                  src="./artworks/portrait.svg"
+                  alt="Autoportret ilustrat al artistei Mara Voss: profil cu părul prins în coc, o pensulă în păr și fundal verde-salvie."
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="about__tag">Autoportret cu pensulă · 2026</span>
+              </div>
+              <figcaption>
+                <span>Mara Voss</span>
+                <span>București, România</span>
+              </figcaption>
+            </figure>
+
+            <div class="about__body">
+              <p class="about__lead reveal">
+                Mara Voss (n. 2002, Cluj-Napoca) este o artistă vizuală emergentă, stabilită în București. Lucrează cu
+                pictură, hârtie și ceramică, pornind de la obiecte mărunte și momente de așteptare.
+              </p>
+              <p class="reveal" style="--reveal-delay: 0.06s">
+                A absolvit Pictura la Universitatea Națională de Arte din București în 2025. De atunci, atelierul ei — o
+                cameră mică într-un bloc vechi din zona Uranus — a devenit un loc de încercare: pânze întinse pe jos, hârtii
+                lipite pe perete, vase care se usucă încet pe raft. Fiecare lucrare începe cu o observație simplă și se
+                construiește în straturi, până când forma începe să respire.
+              </p>
+              <p class="reveal" style="--reveal-delay: 0.1s">
+                Nu își propune să explice lumea. Își propune doar să păstreze ceva din ea: lumina de la ora șase, umbra unui
+                obiect drag, curajul unei culori puse lângă alta.
+              </p>
+
+              <dl class="about__facts reveal">
+                <div>
+                  <dt>Născută</dt>
+                  <dd>2002, Cluj-Napoca</dd>
+                </div>
+                <div>
+                  <dt>Trăiește și lucrează</dt>
+                  <dd>București, România</dd>
+                </div>
+                <div>
+                  <dt>Studii</dt>
+                  <dd>Pictură, UNArte București (2025)</dd>
+                </div>
+                <div>
+                  <dt>Medii</dt>
+                  <dd>Acrilic, ulei, pastel, tuș, ceramică</dd>
+                </div>
+                <div>
+                  <dt>Atelier</dt>
+                  <dd>Zona Uranus, București — pe bază de programare</dd>
+                </div>
+              </dl>
+
+              <p class="about__sign reveal">
+                <span class="about__sign-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" /></svg>
+                </span>
+                <span>„Lucrez lent. Aleg puține lucruri. Le las să se așeze.”</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="process">
+            <p class="process__label reveal">Cum ia naștere o lucrare</p>
+            <div class="process__grid">
+              <article class="process__step reveal">
+                <span class="process__num">01</span>
+                <h3>Ascult</h3>
+                <p>Notez luminile care cad bine pe pereți, obiectele uitate pe masă, gesturile mici care trec neobservate.</p>
+              </article>
+              <article class="process__step reveal" style="--reveal-delay: 0.08s">
+                <span class="process__num">02</span>
+                <h3>Pun straturi</h3>
+                <p>Construiesc lent, cu straturi subțiri și tușe rapide. Nu forțez lucrarea; o las să stea zile întregi.</p>
+              </article>
+              <article class="process__step reveal" style="--reveal-delay: 0.16s">
+                <span class="process__num">03</span>
+                <h3>Mă opresc</h3>
+                <p>Semnez când nu mai am ce adaug. Înainte de orice, verific dacă forma începe să respire.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statement -->
+      <section class="statement" aria-label="Fragment din caietul de atelier">
+        <div class="statement__bg-star" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" /></svg>
+        </div>
+        <div class="container statement__inner">
+          <div class="statement__top reveal">
+            <span class="statement__label">Din caietul de atelier</span>
+            <span class="statement__date">Nota 14 · București</span>
+          </div>
+          <blockquote class="statement__quote">
+            <p>
+              <span class="statement__line reveal">Nu pictez ceea ce văd.</span>
+              <span class="statement__line statement__line--indent reveal" style="--reveal-delay: 0.1s"><em>Pictez ce rămâne</em></span>
+              <span class="statement__line statement__line--indent-2 reveal" style="--reveal-delay: 0.2s">după ce închid ochii.</span>
+            </p>
+          </blockquote>
+          <div class="statement__foot reveal" style="--reveal-delay: 0.28s">
+            <span class="statement__author">— Mara Voss</span>
+            <span class="statement__star" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" /></svg>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expoziții -->
+      <section class="section exhibitions" id="expozitii" aria-labelledby="expoTitle">
+        <div class="container">
+          <header class="section-head">
+            <div class="section-head__meta reveal">
+              <span class="section-num">03</span>
+              <span class="section-label">Expoziții &amp; traseu</span>
+            </div>
+            <div class="section-head__main">
+              <h2 class="section-title reveal" id="expoTitle">Pași mici, făcuți cu <em>răbdare.</em></h2>
+              <p class="section-desc reveal" style="--reveal-delay: 0.1s">
+                O selecție de expoziții, rezidențe și momente care au conturat practica de până acum.
+              </p>
+            </div>
+          </header>
+
+          <div class="exhibitions__list reveal">
+            <div class="ex-row ex-row--head" aria-hidden="true">
+              <span>An</span>
+              <span>Expoziție</span>
+              <span>Spațiu</span>
+              <span>Statut</span>
+            </div>
+
+            <article class="ex-row ex-row--upcoming">
+              <span class="ex-row__year">2027</span>
+              <div class="ex-row__main">
+                <h3 class="ex-row__title">Praguri</h3>
+                <span class="ex-row__type">Expoziție personală</span>
+              </div>
+              <p class="ex-row__venue">Galeria Apart, București</p>
+              <span class="ex-status ex-status--upcoming"><span class="dot dot--pulse" aria-hidden="true"></span>În pregătire</span>
+            </article>
+
+            <article class="ex-row">
+              <span class="ex-row__year">2026</span>
+              <div class="ex-row__main">
+                <h3 class="ex-row__title">Tinere talente</h3>
+                <span class="ex-row__type">Expoziție de grup</span>
+              </div>
+              <p class="ex-row__venue">Centrul Artelor Vizuale, București</p>
+              <span class="ex-status ex-status--done">Finalizată</span>
+            </article>
+
+            <article class="ex-row">
+              <span class="ex-row__year">2026</span>
+              <div class="ex-row__main">
+                <h3 class="ex-row__title">Vară lentă</h3>
+                <span class="ex-row__type">Rezidență &amp; expoziție de grup</span>
+              </div>
+              <p class="ex-row__venue">Rezidența Comana, Giurgiu</p>
+              <span class="ex-status ex-status--done">Finalizată</span>
+            </article>
+
+            <article class="ex-row">
+              <span class="ex-row__year">2025</span>
+              <div class="ex-row__main">
+                <h3 class="ex-row__title">Prima cameră</h3>
+                <span class="ex-row__type">Expoziție personală de debut</span>
+              </div>
+              <p class="ex-row__venue">Spațiul Mic, Cluj-Napoca</p>
+              <span class="ex-status ex-status--done">Finalizată</span>
+            </article>
+
+            <article class="ex-row">
+              <span class="ex-row__year">2025</span>
+              <div class="ex-row__main">
+                <h3 class="ex-row__title">Licență</h3>
+                <span class="ex-row__type">Expoziție de absolvire</span>
+              </div>
+              <p class="ex-row__venue">UNArte, București</p>
+              <span class="ex-status ex-status--done">Finalizată</span>
+            </article>
+          </div>
+
+          <div class="exhibitions__next reveal">
+            <div class="exhibitions__next-copy">
+              <p class="eyebrow">Următoarea oprire</p>
+              <p><strong>„Praguri”</strong> — expoziție personală, Galeria Apart, București. Februarie 2027.</p>
+            </div>
+            <button
+              class="link-arrow"
+              type="button"
+              data-prefill-subject="invitatie"
+              data-prefill-message="Bună, Mara! Aș vrea să fiu invitat(ă) la vernisajul expoziției „Praguri” de la Galeria Apart, în februarie 2027."
+            >
+              Vreau să fiu invitat(ă)
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact" aria-labelledby="contactTitle">
+        <div class="container contact__grid">
+          <div class="contact__intro">
+            <div class="section-head__meta reveal">
+              <span class="section-num">04</span>
+              <span class="section-label">Contact</span>
+            </div>
+            <h2 class="section-title reveal" id="contactTitle">Un perete liber?<br /><em>Hai să vorbim.</em></h2>
+            <p class="contact__lead reveal" style="--reveal-delay: 0.08s">
+              Pentru achiziții, comenzi personalizate, expoziții sau pur și simplu o întrebare — scrie-mi. Răspund
+              personal, în maximum 48 de ore.
+            </p>
+
+            <div class="contact__details reveal">
+              <a class="contact__detail" href="mailto:hello@maravoss.ro">
+                <span class="contact__k">Email</span>
+                <span class="contact__v">hello@maravoss.ro <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg></span>
+              </a>
+              <a class="contact__detail" href="https://www.instagram.com/maravoss.art/" target="_blank" rel="noopener">
+                <span class="contact__k">Instagram</span>
+                <span class="contact__v">@maravoss.art <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg></span>
+              </a>
+              <div class="contact__detail">
+                <span class="contact__k">Atelier</span>
+                <span class="contact__v">București, zona Uranus · pe bază de programare</span>
+              </div>
+            </div>
+
+            <ol class="contact__steps reveal">
+              <li>
+                <span class="contact__step-num">01</span>
+                <div>
+                  <strong>Alegi lucrarea</strong>
+                  <p>Îmi scrii ce piesă te atrage sau ce spațiu vrei să completezi.</p>
+                </div>
+              </li>
+              <li>
+                <span class="contact__step-num">02</span>
+                <div>
+                  <strong>Vorbim despre ea</strong>
+                  <p>Primești detalii, fotografii suplimentare și o simulare pe peretele tău.</p>
+                </div>
+              </li>
+              <li>
+                <span class="contact__step-num">03</span>
+                <div>
+                  <strong>Ajunge la tine</strong>
+                  <p>Lucrarea vine ambalată profesional, cu certificat de autenticitate.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="contact__form-wrap reveal" style="--reveal-delay: 0.12s">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Nume <span aria-hidden="true">*</span></label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Numele tău" required />
+                </div>
+                <div class="field">
+                  <label for="email">Email <span aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="nume@email.ro" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Subiect</label>
+                <div class="select-wrap">
+                  <select id="subject" name="subject">
+                    <option value="">Alege un subiect</option>
+                    <option value="achizitie">Achiziție lucrare</option>
+                    <option value="consultanta">Consultanță pentru alegerea unei lucrări</option>
+                    <option value="comanda">Comandă personalizată</option>
+                    <option value="colaborare">Colaborare / expoziție</option>
+                    <option value="invitatie">Listă de invitați / vernisaj</option>
+                    <option value="presa">Presă</option>
+                    <option value="altceva">Altceva</option>
+                  </select>
+                  <svg class="select-wrap__arrow icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Mesaj <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Spune-mi câteva cuvinte despre tine, despre lucrarea care te interesează sau despre spațiul tău."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field field--check">
+                <input id="consent" name="consent" type="checkbox" required />
+                <label for="consent">
+                  Sunt de acord ca datele mele să fie folosite exclusiv pentru a primi un răspuns. <span aria-hidden="true">*</span>
+                </label>
+              </div>
+
+              <p class="form-error" id="formError" role="alert" hidden></p>
+
+              <div class="form-foot">
+                <button class="btn btn--ink btn--lg btn--submit" id="submitBtn" type="submit">
+                  <span class="btn__label">Trimite mesajul</span>
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+                </button>
+                <p class="form-note">Formular demonstrativ · nu se trimit date</p>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess" tabindex="-1" hidden>
+              <span class="form-success__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 6.8" /></svg>
+              </span>
+              <p class="eyebrow">Mesaj pregătit</p>
+              <h3 id="successTitle">Mulțumesc!</h3>
+              <p>
+                În versiunea finală, mesajul ajunge direct la Mara, iar răspunsul vine în maximum 48 de ore. Acest formular
+                face parte din modelul demonstrativ.
+              </p>
+              <button class="btn btn--outline" id="resetForm" type="button">Trimite alt mesaj</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="brand brand--footer" href="#top">
+              <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" />
+              </svg>
+              <span class="brand__text">
+                <span class="brand__name">Mara Voss</span>
+                <span class="brand__sub">Artist vizual</span>
+              </span>
+            </a>
+            <p>Galerie personală pentru lucrări originale.<br />Făcută încet, ca o pictură.</p>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footer__col">
+              <h3>Galerie</h3>
+              <a href="#galerie">Lucrări selectate</a>
+              <a href="#despre">Despre artist</a>
+              <a href="#expozitii">Expoziții</a>
+            </div>
+            <div class="footer__col">
+              <h3>Contact</h3>
+              <a href="#contact">Scrie-mi</a>
+              <a href="mailto:hello@maravoss.ro">hello@maravoss.ro</a>
+              <a href="https://www.instagram.com/maravoss.art/" target="_blank" rel="noopener">Instagram ↗</a>
+            </div>
+            <div class="footer__col">
+              <h3>Atelier</h3>
+              <span>București, zona Uranus</span>
+              <span>Vizite pe bază de programare</span>
+              <span id="localTime">București · --:--</span>
+            </div>
+          </div>
+
+          <a class="back-to-top" href="#top" aria-label="Înapoi sus">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" /></svg>
+          </a>
+        </div>
+
+        <div class="footer__wordmark" aria-hidden="true">
+          <span>Mara <em>Voss</em></span>
+          <svg viewBox="0 0 24 24"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6 4.6 19.4" /></svg>
+        </div>
+
+        <div class="footer__bottom">
+          <p>© <span id="year">2026</span> Mara Voss. Toate drepturile rezervate.</p>
+          <p>Lucrările și imaginile nu pot fi reproduse fără acordul scris al artistei.</p>
+          <p>Model demonstrativ · 2026</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal lucrare -->
+    <div class="work-modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="work-modal__backdrop" data-modal-close></div>
+      <div class="work-modal__dialog" role="document">
+        <button class="modal-close" type="button" data-modal-close aria-label="Închide fereastra lucrării">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" /></svg>
+        </button>
+
+        <div class="work-modal__stage" id="modalStage">
+          <div class="stage__mode" id="stageMode" role="group" aria-label="Mod de vizualizare">
+            <button class="stage__btn is-active" type="button" data-stage-mode="art" aria-pressed="true">Lucrarea</button>
+            <button class="stage__btn" type="button" data-stage-mode="room" aria-pressed="false">Pe perete</button>
+          </div>
+
+          <div class="stage__art" id="stageArt">
+            <figure class="room-frame" id="roomFrame">
+              <img id="modalImage" src="" alt="" width="1000" height="1250" />
+            </figure>
+          </div>
+
+          <p class="stage__caption" id="stageCaption">Lucrare originală · vizualizare mărită</p>
+
+          <div class="stage__nav">
+            <button class="icon-btn" id="prevWork" type="button" aria-label="Lucrarea anterioară">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" /></svg>
+            </button>
+            <span class="stage__count"><span id="modalIndex">01</span> / <span id="modalTotal">06</span></span>
+            <button class="icon-btn" id="nextWork" type="button" aria-label="Lucrarea următoare">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="work-modal__info" id="modalInfo">
+          <p class="eyebrow" id="modalCategory">Pictură · 2026</p>
+          <h2 class="work-modal__title" id="modalTitle">Prag</h2>
+          <p class="work-modal__desc" id="modalDesc"></p>
+
+          <dl class="work-modal__specs">
+            <div>
+              <dt>Tehnică</dt>
+              <dd id="modalMedium"></dd>
+            </div>
+            <div>
+              <dt>Dimensiuni</dt>
+              <dd id="modalDimensions"></dd>
+            </div>
+            <div>
+              <dt>An</dt>
+              <dd id="modalYear"></dd>
+            </div>
+            <div>
+              <dt>Disponibilitate</dt>
+              <dd><span class="status-pill" id="modalStatus"></span></dd>
+            </div>
+            <div>
+              <dt>Preț</dt>
+              <dd id="modalPrice"></dd>
+            </div>
+          </dl>
+
+          <ul class="work-modal__notes" id="modalNotes"></ul>
+
+          <div class="work-modal__actions">
+            <button class="btn btn--accent btn--lg btn--full" id="modalInquire" type="button">
+              <span id="modalInquireLabel">Solicită detalii despre lucrare</span>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+            </button>
+            <p class="work-modal__fine" id="modalFine">
+              Răspuns personal în maximum 48 de ore. Transport și certificat de autenticitate incluse în România.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

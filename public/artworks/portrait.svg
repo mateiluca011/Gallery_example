@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Autoportret cu pensulă</title>
+  <desc id="desc">Ilustrație editorială în linie și pete de culoare: o tânără artistă cu părul prins în coc, cu o pensulă în păr, pe un fundal verde-salvie.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ece4d6"/>
+      <stop offset="1" stop-color="#d9cfbe"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#f4eee2"/>
+      <stop offset="1" stop-color="#d7cdbd"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f3e9d7"/>
+      <stop offset="0.7" stop-color="#e7d9c2"/>
+      <stop offset="1" stop-color="#d4c0a6"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.76">
+      <stop offset="0.6" stop-color="#2e261c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e261c" stop-opacity="0.3"/>
+    </radialGradient>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="33" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="roughFine" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.045" numOctaves="3" seed="6" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blurSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurMid" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="12" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.13  0 0 0 0 0.09  0 0 0 0.72 0"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#paper)"/>
+
+  <!-- Discul de culoare din spatele portretului -->
+  <g filter="url(#rough)">
+    <circle cx="398" cy="454" r="328" fill="#8d9d85"/>
+    <ellipse cx="516" cy="250" rx="230" ry="180" fill="#a7b39a" opacity="0.52"/>
+    <ellipse cx="204" cy="640" rx="200" ry="170" fill="#687a68" opacity="0.46"/>
+    <path d="M36 786 C 170 742 300 756 420 738 C 540 720 664 744 778 704 L 800 1000 L 0 1000 Z" fill="#e4dccd" opacity="0.9"/>
+    <path d="M44 856 C 206 826 338 848 488 830 C 616 814 704 832 792 810 L 800 1000 L 0 1000 Z" fill="#c9bca7" opacity="0.52"/>
+  </g>
+
+  <!-- Umblul sau umbra de pe fundal -->
+  <ellipse cx="536" cy="484" rx="200" ry="256" fill="#4c5f51" opacity="0.28" filter="url(#blurSoft)"/>
+
+  <!-- Cămașa / umerii -->
+  <g filter="url(#rough)">
+    <path d="M120 1010 C 124 834 222 718 350 674 L 480 662 C 612 690 694 810 684 1010 Z" fill="url(#shirt)"/>
+    <path d="M122 990 C 158 876 232 780 330 730 C 300 812 288 904 298 1000 Z" fill="#c9c0b0" opacity="0.5"/>
+    <path d="M684 1000 C 660 884 612 794 534 726 C 560 816 574 904 572 1000 Z" fill="#b6ab99" opacity="0.42"/>
+  </g>
+
+  <!-- Gâtul -->
+  <g filter="url(#roughFine)">
+    <path d="M348 466 C 354 538 352 598 332 668 L 500 674 C 484 612 470 538 474 452 Z" fill="url(#skin)"/>
+    <path d="M344 500 C 384 534 436 530 474 488 C 464 538 430 570 374 568 C 356 566 346 552 344 500 Z" fill="#97816a" opacity="0.36" filter="url(#blurMid)"/>
+  </g>
+
+  <!-- Fața -->
+  <g filter="url(#roughFine)">
+    <path d="M342 168 C 296 182 260 224 250 276 C 246 296 250 308 256 318 C 250 336 236 350 218 362 C 204 370 204 382 218 388 C 228 392 238 392 246 392 C 244 400 236 406 232 410 C 240 414 248 416 252 418 C 246 424 240 428 238 434 C 250 438 260 444 266 454 C 280 484 322 504 370 500 C 400 498 430 486 454 468 L 478 454 C 492 398 500 328 486 268 C 470 204 414 158 342 168 Z" fill="url(#skin)"/>
+  </g>
+
+  <!-- Umbra pomeților și a tâmplei -->
+  <g filter="url(#blurSoft)">
+    <ellipse cx="326" cy="396" rx="46" ry="27" fill="#d68068" opacity="0.26"/>
+    <ellipse cx="448" cy="340" rx="34" ry="94" fill="#b9a184" opacity="0.3"/>
+  </g>
+
+  <!-- Părul și cocul -->
+  <g filter="url(#rough)">
+    <circle cx="598" cy="196" r="76" fill="#1d1a17"/>
+    <path d="M306 158 C 376 96 486 98 550 166 C 604 224 598 322 560 398 C 540 440 504 460 466 470 C 478 420 484 360 470 294 C 456 220 414 172 348 160 Z" fill="#1d1a17"/>
+    <path d="M560 392 C 546 434 512 454 476 466 C 500 438 522 404 536 362 Z" fill="#1d1a17"/>
+    <path d="M556 142 C 590 160 606 198 600 240" fill="none" stroke="#4a4239" stroke-width="14" stroke-linecap="round" opacity="0.66"/>
+    <path d="M610 256 C 588 298 558 326 526 340" fill="none" stroke="#3e372f" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+    <path d="M388 130 C 450 136 508 172 536 228" fill="none" stroke="#564c40" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+    <path d="M588 138 C 626 152 650 186 650 228" fill="none" stroke="#2e8a6c" stroke-width="0" opacity="0"/>
+  </g>
+
+  <!-- Șuvițe libere -->
+  <g fill="none" stroke="#1d1a17" stroke-linecap="round" filter="url(#roughFine)">
+    <path d="M318 152 C 276 172 244 206 228 250" stroke-width="8" opacity="0.92"/>
+    <path d="M298 196 C 270 200 252 216 238 238" stroke-width="5" opacity="0.7"/>
+    <path d="M566 390 C 574 420 566 452 546 474" stroke-width="6" opacity="0.85"/>
+    <path d="M532 454 C 530 486 514 506 494 520" stroke-width="5" opacity="0.75"/>
+  </g>
+
+  <!-- Sprânceana și ochiul închis -->
+  <g fill="none" stroke="#211c18" stroke-linecap="round" filter="url(#roughFine)">
+    <path d="M262 302 C 280 286 310 284 336 292" stroke-width="8"/>
+    <path d="M270 332 C 288 342 312 340 330 326" stroke-width="5.4"/>
+    <path d="M278 338 C 272 344 268 348 266 354" stroke-width="3.4" opacity="0.8"/>
+    <path d="M296 342 C 296 348 296 352 298 356" stroke-width="3" opacity="0.6"/>
+    <path d="M332 300 C 346 310 350 322 350 334" stroke-width="3.6" opacity="0.5"/>
+    <path d="M236 387 C 244 380 256 380 265 388" stroke-width="5.2"/>
+    <path d="M306 474 C 324 484 346 482 362 472" stroke-width="3.6" opacity="0.52"/>
+  </g>
+
+  <!-- Buzele -->
+  <g filter="url(#roughFine)">
+    <path d="M233 411 C 245 401 260 403 281 414 C 262 417 246 416 236 415 Z" fill="#c86754"/>
+    <path d="M240 431 C 254 420 272 420 288 424 C 272 435 255 437 242 433 Z" fill="#cf7660"/>
+    <path d="M236 415 C 250 414 264 416 278 419" fill="none" stroke="#6d3c34" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Cercelul auriu -->
+  <g fill="none" stroke-linecap="round" filter="url(#roughFine)">
+    <path d="M474 426 C 496 436 500 464 480 476" stroke="#d8a45f" stroke-width="5.4"/>
+    <circle cx="476" cy="426" r="4.6" fill="#d8a45f" stroke="none"/>
+  </g>
+
+  <!-- Pensula din coc -->
+  <g filter="url(#roughFine)">
+    <path d="M640 154 L 716 80" stroke="#d9b77e" stroke-width="11" stroke-linecap="round"/>
+    <path d="M640 154 L 660 134" stroke="#a47c4c" stroke-width="11" stroke-linecap="round" opacity="0.6"/>
+    <path d="M708 76 C 722 50 750 32 780 26 C 774 56 754 84 726 102 Z" fill="#d36241"/>
+    <path d="M718 92 C 738 76 758 60 772 40" fill="none" stroke="#efa07d" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M698 88 L 716 108" stroke="#8b6c42" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+  </g>
+
+  <!-- Detalii de îmbrăcăminte -->
+  <g fill="none" stroke="#2e2a25" stroke-linecap="round" filter="url(#roughFine)">
+    <path d="M330 674 C 378 714 444 716 500 674" stroke-width="5.5" opacity="0.82"/>
+    <path d="M334 676 C 338 704 348 730 370 748" stroke-width="3.4" opacity="0.46"/>
+    <path d="M496 676 C 488 704 474 728 454 744" stroke-width="3.4" opacity="0.46"/>
+    <path d="M204 826 C 226 842 232 872 222 906" stroke-width="3.4" opacity="0.36"/>
+    <path d="M606 808 C 590 842 590 878 600 914" stroke-width="4" opacity="0.32"/>
+    <path d="M280 876 C 306 896 310 932 300 972" stroke-width="3" opacity="0.26"/>
+  </g>
+  <g filter="url(#roughFine)">
+    <path d="M206 846 C 218 840 232 846 236 860 C 228 872 214 874 204 866 Z" fill="#d36241" opacity="0.86"/>
+    <path d="M612 836 C 624 844 628 860 620 874 C 608 870 602 856 606 842 Z" fill="#6d8269" opacity="0.8"/>
+  </g>
+
+  <!-- Semnătura -->
+  <g fill="none" stroke="#211c18" stroke-width="3.6" stroke-linecap="round" filter="url(#roughFine)" opacity="0.78">
+    <path d="M76 944 C 92 920 102 938 90 946 C 80 952 82 934 102 934 C 112 934 114 946 126 944 C 136 942 142 932 148 928 C 152 940 156 946 166 944 C 176 942 182 932 188 928 C 194 938 204 944 218 940"/>
+  </g>
+
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+  <rect width="800" height="1000" filter="url(#grain)" opacity="0.34" style="mix-blend-mode:multiply"/>
+</svg>

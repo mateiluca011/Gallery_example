@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" role="img" aria-labelledby="title desc">
+  <title id="title">Camera cu voce</title>
+  <desc id="desc">Interior abstract în tonuri reci de gri-albăstrui, cu o fereastră luminoasă, o perdea în mișcare și un mic obiect roșu-coral.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#c2ccc6"/>
+      <stop offset="0.55" stop-color="#a7b7b5"/>
+      <stop offset="1" stop-color="#8b9fa1"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf6e9"/>
+      <stop offset="0.6" stop-color="#f1ead9"/>
+      <stop offset="1" stop-color="#d9d9cd"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20383e"/>
+      <stop offset="0.6" stop-color="#2f4a4f"/>
+      <stop offset="1" stop-color="#172b30"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#809496"/>
+      <stop offset="1" stop-color="#5f7479"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7e6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff7e6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.48" cy="0.46" r="0.78">
+      <stop offset="0.55" stop-color="#0f1a1e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f1a1e" stop-opacity="0.4"/>
+    </radialGradient>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="roughFine" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.045" numOctaves="3" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="blurBig" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurMid" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" seed="4" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.12  0 0 0 0.72 0"/>
+    </filter>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5H6M0 4.5H6" stroke="#0c1a1e" stroke-opacity="0.09" stroke-width="0.65"/>
+      <path d="M1.5 0V6M4.5 0V6" stroke="#fff8ea" stroke-opacity="0.11" stroke-width="0.65"/>
+    </pattern>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+
+  <!-- Așezări de culoare -->
+  <g filter="url(#rough)">
+    <ellipse cx="160" cy="240" rx="300" ry="240" fill="#dfe1d5" opacity="0.72"/>
+    <ellipse cx="870" cy="290" rx="260" ry="330" fill="#6f898f" opacity="0.55"/>
+    <ellipse cx="260" cy="850" rx="360" ry="210" fill="#cbd0c6" opacity="0.5"/>
+    <ellipse cx="890" cy="790" rx="220" ry="270" fill="#48636a" opacity="0.56"/>
+    <path d="M-50 760 C 150 722 300 760 460 738 C 610 718 740 760 1050 700 L1050 820 C 760 870 580 820 420 842 C 240 866 110 830 -50 866 Z" fill="#7f989c" opacity="0.46"/>
+    <path d="M-30 870 C 190 840 360 872 540 858 C 730 842 880 880 1040 846 L1040 960 C 820 992 640 950 450 968 C 280 984 140 950 -30 984 Z" fill="#d7d9cc" opacity="0.36"/>
+  </g>
+
+  <!-- Fereastra și lumina -->
+  <ellipse cx="290" cy="470" rx="290" ry="380" fill="url(#glow)" filter="url(#blurBig)"/>
+  <g filter="url(#rough)">
+    <path d="M96 120 L 446 106 L 458 792 L 112 774 Z" fill="#f0ebdd" opacity="0.5"/>
+    <path d="M120 148 L 418 138 L 430 756 L 136 744 Z" fill="url(#window)"/>
+    <path d="M266 140 L 278 752" fill="none" stroke="#9eaaa6" stroke-width="10" opacity="0.72"/>
+    <path d="M126 446 C 230 436 320 448 426 432" fill="none" stroke="#a4afab" stroke-width="9" opacity="0.72"/>
+    <path d="M152 178 C 220 170 292 176 376 164" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity="0.75"/>
+    <path d="M156 686 C 242 700 330 684 402 704" fill="none" stroke="#c8c7b7" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Perdeaua în mișcare -->
+  <g filter="url(#rough)">
+    <path d="M414 70 C 520 156 452 320 604 380 C 748 436 766 590 598 678 C 650 592 596 528 514 500 C 430 472 490 274 356 140 Z" fill="#f1ede2" opacity="0.94"/>
+    <path d="M478 182 C 520 280 494 398 618 458 C 710 502 682 576 640 600 C 686 510 580 488 556 408 C 536 342 542 262 478 182 Z" fill="#c6d0ca" opacity="0.72"/>
+    <path d="M402 148 C 446 248 410 354 500 420" fill="none" stroke="#8fa2a3" stroke-width="13" stroke-linecap="round" opacity="0.55"/>
+    <path d="M532 356 C 606 398 642 472 612 546" fill="none" stroke="#fffaf0" stroke-width="17" stroke-linecap="round" opacity="0.65"/>
+    <path d="M338 112 C 430 142 462 92 538 140" fill="none" stroke="#f4efe2" stroke-width="16" stroke-linecap="round" opacity="0.52"/>
+  </g>
+
+  <!-- Ușa / nișa întunecată -->
+  <g filter="url(#rough)">
+    <path d="M760 236 L 936 220 L 944 908 L 748 922 Z" fill="url(#door)"/>
+    <path d="M786 276 L 806 292 L 810 852 L 786 870 Z" fill="#4d6a6c" opacity="0.42"/>
+    <path d="M900 260 L 922 252 L 928 890 L 906 898 Z" fill="#0c1d22" opacity="0.55"/>
+    <circle cx="898" cy="578" r="9" fill="#d6b781" opacity="0.88"/>
+  </g>
+
+  <!-- Podeaua și pata de lumină -->
+  <g filter="url(#rough)">
+    <path d="M-40 924 C 200 896 390 918 570 906 C 750 894 880 924 1040 894 L1040 1290 L-40 1290 Z" fill="url(#floor)"/>
+    <path d="M70 930 L 390 916 L 646 1260 L 196 1260 Z" fill="#e7ddc8" opacity="0.62"/>
+    <path d="M196 930 L 430 922 L 752 1260 L 606 1260 Z" fill="#f3ebda" opacity="0.36"/>
+    <path d="M-20 1108 C 160 1084 300 1106 480 1090" fill="none" stroke="#b7c2bc" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+    <path d="M560 1188 C 700 1162 820 1176 980 1148" fill="none" stroke="#42575d" stroke-width="16" stroke-linecap="round" opacity="0.42"/>
+    <path d="M28 1018 C 120 996 186 1008 276 988" fill="none" stroke="#2e454c" stroke-width="7" stroke-linecap="round" opacity="0.34"/>
+  </g>
+
+  <!-- Micul obiect coral și ecoul lui -->
+  <g filter="url(#roughFine)">
+    <ellipse cx="680" cy="944" rx="96" ry="22" fill="#1f3339" opacity="0.35" filter="url(#blurMid)"/>
+    <path d="M634 936 C 626 890 640 852 664 836 C 692 820 724 842 730 878 C 734 904 734 922 726 938 Z" fill="#d85438"/>
+    <path d="M654 900 C 666 868 688 856 704 866 C 716 876 716 904 712 924" fill="none" stroke="#f3946f" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+    <path d="M662 840 C 656 820 668 806 684 808" fill="none" stroke="#26383c" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    <path d="M586 812 C 614 792 646 780 678 778" fill="none" stroke="#f4eedf" stroke-width="6" stroke-linecap="round" opacity="0.64"/>
+    <path d="M566 764 C 612 730 664 714 716 712" fill="none" stroke="#f4eedf" stroke-width="5" stroke-linecap="round" opacity="0.46"/>
+    <path d="M574 860 C 594 848 614 842 634 838" fill="none" stroke="#f4eedf" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- Tușe fine, zgârieturi -->
+  <g filter="url(#roughFine)" fill="none" stroke-linecap="round">
+    <path d="M548 1074 C 622 1054 692 1066 766 1044" stroke="#d8d4c6" stroke-width="8" opacity="0.5"/>
+    <path d="M472 262 C 500 300 506 342 502 388" stroke="#6f878b" stroke-width="7" opacity="0.5"/>
+    <path d="M768 154 C 840 172 902 164 968 188" stroke="#e6e3d7" stroke-width="8" opacity="0.5"/>
+    <path d="M70 610 C 122 600 168 606 224 596" stroke="#416068" stroke-width="6" opacity="0.4"/>
+    <path d="M842 986 C 880 976 920 982 960 966" stroke="#d3d3c5" stroke-width="5" opacity="0.45"/>
+    <path d="M300 1132 C 364 1120 420 1128 488 1114" stroke="#809396" stroke-width="5" opacity="0.5"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vignette)"/>
+  <rect width="1000" height="1250" fill="url(#weave)" opacity="0.6"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.34" style="mix-blend-mode:multiply"/>
+</svg>

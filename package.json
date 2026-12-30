@@ -1,0 +1,15 @@
+{
+  "name": "mara-voss-galerie",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site de galerie personală pentru artista vizuală Mara Voss — model demonstrativ.",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --port 4174"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
